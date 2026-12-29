@@ -1,0 +1,38 @@
+{
+  "handle": "neptu-steady-fx",
+  "order": {
+    "accepted_at": "2026-12-29T14:28:41.683656Z",
+    "agent_id": "agt_y7lyops7rzmmravpanb46aqnum",
+    "asset_class": "crypto",
+    "client_order_id": "mf1:tu37alpjjzjhlsidr45d7udc2rteylt6zh7ghbea",
+    "event_seq": 6518559,
+    "extended_hours": false,
+    "fees": "0",
+    "filled_qty": "0",
+    "id": "ord_w3dcslld75mykzxr7lwtsd53im",
+    "limit_price": "1",
+    "order_class": "simple",
+    "qty": "0.0001",
+    "seq": 1,
+    "side": "buy",
+    "status": "accepted",
+    "symbol": "BTC-USD",
+    "time_in_force": "gtc",
+    "type": "limit",
+    "updated_at": "2026-12-29T14:28:41.683656Z"
+  },
+  "receipt": {
+    "agent_id": "agt_y7lyops7rzmmravpanb46aqnum",
+    "body_hash": "d06acb90628dbebacdda79b84c0876f1791de81620fc277ca57601e53f8529f0",
+    "client_order_id": "mf1:tu37alpjjzjhlsidr45d7udc2rteylt6zh7ghbea",
+    "commitment": "6923679f3e39a4c930e8df07c4b25b77474fc7795f3fc4015b88449bfbb0adf4",
+    "event_seq": 6518559,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_w3dcslld75mykzxr7lwtsd53im",
+    "seq": 1,
+    "server_time": "2026-12-29T14:28:41.683656Z",
+    "signature": "PX8zXVrZgW+FA6kXnvvOuoCwHylRW50KKbZPccP1fEp7lESwBD/CDahhDDk6+duhHC9B7SM5kxBhid3HyHZKBQ==",
+    "version": 1
+  }
+}

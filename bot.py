@@ -48,6 +48,8 @@ USER_AGENT = "predicted-forex-week-01-starter"
 QTY_DECIMALS = 2
 # How far the fast average must sit from the slow one, as a fraction, before the bot acts.
 SIGNAL_THRESHOLD = 0.00045  # Neptu Steady FX: wider deadband, fewer whipsaw fills under MPPM gamma=10
+# Revision note: deadband widened from the starter's 0.0003 after reviewing the
+# gamma=10 variance penalty; see STRATEGY.md for the sizing rationale.
 
 
 def required_env(*names: str) -> str:

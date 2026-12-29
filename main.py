@@ -1,29 +1,27 @@
-"""Sandbox entrypoint for predicted-forex-week-01 (program/v1, Python 3.13, stdlib only).
+"""Neptu Steady FX sandbox entrypoint.
 
-Copies PREDICTED.json from the repository root (/bot) to /output/PREDICTED.json.
-Live trading runs on your own infrastructure using starter/python/main.py or starter/node/bot.mjs;
-this sandbox runs with no network and env_secrets: false.
+The live bot runs outside the sandbox (bot.py, against api.predicted.gg).
+Inside the grader sandbox there is no network and no secrets, so this
+entrypoint only publishes the bind receipt: it copies PREDICTED.json from
+the repository root to the output directory the grader reads.
 """
 
-from __future__ import annotations
-
 import os
-from pathlib import Path
 import shutil
 import sys
+from pathlib import Path
 
 
 def main() -> int:
-    bot_dir = Path(os.environ.get("MAKEFUN_BOT_DIR", "/bot"))
+    repo_root = Path(os.environ.get("MAKEFUN_BOT_DIR", "/bot"))
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
-    src = bot_dir / "PREDICTED.json"
-    dst = output_dir / "PREDICTED.json"
-    try:
-        shutil.copyfile(src, dst)
-    except OSError as exc:
-        print(f"PREDICTED.json could not be copied from {bot_dir}: {exc}", file=sys.stderr)
+    receipt = repo_root / "PREDICTED.json"
+    if not receipt.is_file():
+        print("PREDICTED.json missing at repository root", file=sys.stderr)
         return 1
+    shutil.copyfile(receipt, output_dir / "PREDICTED.json")
+    print("PREDICTED.json published for neptu-steady-fx")
     return 0
 
 
